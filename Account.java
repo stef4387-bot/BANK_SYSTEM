@@ -14,22 +14,6 @@ public class Account {
     private static Object lockFor(String owner, String type) {
         return locks.computeIfAbsent(owner + ":" + type, k -> new Object());
     }
-
-    public long deposit(String customer, long amount) {
-        if (amount <= 0) {
-            System.out.println("Please enter a valid amount");
-            return -1;
-        }
-        return change(customer, amount);
-    }
-
-    public long withdraw(String customer, long amount) {
-        if (amount <= 0) {
-            System.out.println("Please enter a valid amount");
-            return -1;
-        }
-        return change(customer, -amount);
-    }
     
     private long change(String customer, long delta) {
         String name = database_manager.clean(customer);
@@ -53,5 +37,21 @@ public class Account {
             System.out.println("Database error: " + e.getMessage());
             return -1;
         }
+    }
+
+    public long deposit(String customer, long amount) {
+        if (amount <= 0) {
+            System.out.println("Please enter a valid amount");
+            return -1;
+        }
+        return change(customer, amount);
+    }
+
+    public long withdraw(String customer, long amount) {
+        if (amount <= 0) {
+            System.out.println("Please enter a valid amount");
+            return -1;
+        }
+        return change(customer, -amount);
     }
 }

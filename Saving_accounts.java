@@ -18,7 +18,7 @@ import java.util.Map;
  */
 public class Saving_accounts extends Account {
     private static final long MIN_DEPOSIT = 100;
-    private static final long MIN_BALANCE = 1_000;
+    private static final long MIN_BALANCE = 1000;
     private static final int MAX_WITHDRAWALS = 4;
 
     // Kept in memory (shared by all objects), so these reset when the program stops
