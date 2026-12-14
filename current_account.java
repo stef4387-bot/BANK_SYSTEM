@@ -2,36 +2,30 @@ package BANK_SYSTEM;
 
 public class current_account extends Account {
 
-    private long overdraftLimit;
+    private static final long MONTHLY_FEE = 100;
+
+    private final long overdraftLimit;
 
     public current_account(long overdraftLimit) {
-        super("Current");
-
-        if (overdraftLimit < 0) {
-            throw new IllegalArgumentException("Overdraft limit cannot be negative.");
-        }
-
+        super("current_bal");
         this.overdraftLimit = overdraftLimit;
     }
 
     @Override
-    public long withdraw(String customer, long amount) {
+    protected long minimumBalance() {
+        return -overdraftLimit;
+    }
 
-        if (amount <= 0) {
-            System.out.println("Please enter a valid amount");
-            return -1;
-        }
+    @Override
+    public long calculateInterest(String customer) {
+        return 0;
+    }
 
-        return changeBalance(customer, -amount, -overdraftLimit);
+    public long chargeMonthlyFee(String customer) {
+        return withdraw(customer, MONTHLY_FEE);
     }
 
     public long getOverdraftLimit() {
-
         return overdraftLimit;
-    }
-
-    public long calculateInterest() {
-
-        return 0;
     }
 }
