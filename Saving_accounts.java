@@ -111,7 +111,7 @@ public class Saving_accounts extends Account {
     public long calculateInterest(String customer) {
         long balance = getBalance(database_manager.clean(customer));
         if (balance < 0) {
-            return -1;
+            return FAILED;
         }
         return (long) (balance * getInterestRate(balance) / 12);
     }
@@ -173,13 +173,13 @@ public class Saving_accounts extends Account {
         } catch (SQLException e) {
             System.out.println("Database error: " + e.getMessage());
         }
-        return -1;
+        return FAILED;
     }
 
     private long reject(String name, String reason) {
         System.out.println(reason);
         record(name, "REJECTED: " + reason);
-        return -1;
+        return FAILED;
     }
 
     private void record(String name, String message) {

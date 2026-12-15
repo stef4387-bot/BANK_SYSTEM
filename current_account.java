@@ -19,19 +19,19 @@ public class current_account extends Account {
                 long total = database_manager.getbalance(name, type) + delta;
                 if (total < -overdraftLimit) {
                     System.out.println("Insufficient funds");
-                    return -1;
+                    return FAILED;
                 }
                 database_manager.update_balance(name, type, total);
                 return total;
             } catch (IllegalArgumentException e) {
                 System.out.println("Please enter a valid user");
-                return -1;
+                return FAILED;
             } catch (IllegalStateException e) {
                 System.out.println("You don't have this type of account");
-                return -1;
+                return FAILED;
             } catch (SQLException e) {
                 System.out.println("Database error: " + e.getMessage());
-                return -1;
+                return FAILED;
             }
         }
     }
@@ -40,7 +40,7 @@ public class current_account extends Account {
     public long deposit(String customer, long amount) {
         if (amount <= 0) {
             System.out.println("Please enter a valid amount");
-            return -1;
+            return FAILED;
         }
         return adjust(customer, amount);
     }
@@ -49,7 +49,7 @@ public class current_account extends Account {
     public long withdraw(String customer, long amount) {
         if (amount <= 0) {
             System.out.println("Please enter a valid amount");
-            return -1;
+            return FAILED;
         }
         return adjust(customer, -amount);
     }

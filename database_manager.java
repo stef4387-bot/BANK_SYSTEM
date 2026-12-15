@@ -11,12 +11,14 @@ public class database_manager {
         return DriverManager.getConnection(URL, "root", "");
     }
 
-    private static void checkType(String type) {
+    // package-private so Account can check its type name when it is created
+    static void checkType(String type) {
         if (!TYPES.contains(type))
             throw new IllegalArgumentException("No such account type: " + type);
     }
 
     public static String clean(String owner) {
+        if (owner == null) throw new IllegalArgumentException("Owner is required");
         return owner.trim().toLowerCase();
     }
 
