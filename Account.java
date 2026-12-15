@@ -15,12 +15,15 @@ public class Account {
         return locks.computeIfAbsent(owner + ":" + type, k -> new Object());
     }
     
+    protected long minimumBalance() {
+    return 0;//Lowest balance an a/c may reach.
+}
     private long change(String customer, long delta) {
         String name = database_manager.clean(customer);
         try {
             synchronized (lockFor(name, type)) {
                 long total = database_manager.getbalance(name, type) + delta;
-                if (total < 0) {
+                if (total < minimumBalance()) {    
                     System.out.println("Insufficient funds");
                     return -1;
                 }

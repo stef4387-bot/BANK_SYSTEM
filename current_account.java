@@ -1,9 +1,10 @@
 package BANK_SYSTEM;
 
+import java.sql.SQLException;
+
 public class current_account extends Account {
 
-    private static final long MONTHLY_FEE = 100;
-
+    private static final Object LOCK = new Object();
     private final long overdraftLimit;
 
     public current_account(long overdraftLimit) {
@@ -11,21 +12,45 @@ public class current_account extends Account {
         this.overdraftLimit = overdraftLimit;
     }
 
-    @Override
-    protected long minimumBalance() {
-        return -overdraftLimit;
+    private long adjust(String customer, long delta) {
+        String name = database_manager.clean(customer);
+        synchronized (LOCK) {
+            try {
+                long total = database_manager.getbalance(name, type) + delta;
+                if (total < -overdraftLimit) {
+                    System.out.println("Insufficient funds");
+                    return -1;
+                }
+                database_manager.update_balance(name, type, total);
+                return total;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Please enter a valid user");
+                return -1;
+            } catch (IllegalStateException e) {
+                System.out.println("You don't have this type of account");
+                return -1;
+            } catch (SQLException e) {
+                System.out.println("Database error: " + e.getMessage());
+                return -1;
+            }
+        }
     }
 
     @Override
-    public long calculateInterest(String customer) {
-        return 0;
+    public long deposit(String customer, long amount) {
+        if (amount <= 0) {
+            System.out.println("Please enter a valid amount");
+            return -1;
+        }
+        return adjust(customer, amount);
     }
 
-    public long chargeMonthlyFee(String customer) {
-        return withdraw(customer, MONTHLY_FEE);
-    }
-
-    public long getOverdraftLimit() {
-        return overdraftLimit;
+    @Override
+    public long withdraw(String customer, long amount) {
+        if (amount <= 0) {
+            System.out.println("Please enter a valid amount");
+            return -1;
+        }
+        return adjust(customer, -amount);
     }
 }
