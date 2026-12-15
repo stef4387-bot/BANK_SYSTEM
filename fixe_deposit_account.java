@@ -9,10 +9,12 @@ public class fixed_deposit_account extends Account {
 
     private int months(int months) {
         this.months = months;
+        return months;
     }
 
     public long calculateInterest(String customer,int months) {
         long balance = getBalance(customer);
+        long total = 0;
         int interestRate;
         if (months < 12) {
             interestRate = 3; // 3% interest rate for less than 12 months
@@ -21,10 +23,10 @@ public class fixed_deposit_account extends Account {
         } else {
             interestRate = 5; // 5% interest rate for more than 24 months
         }
-        if(check ===0){
+        if(check === 0){
             check = 1;
             months(months);
-            long total = (balance * interestRate / 100 * months);
+            total = (balance * interestRate / 100 * months);
             change(customer, total);
         }
         else{
